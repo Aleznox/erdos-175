@@ -67,6 +67,6 @@ runs negative controls. It prints PASS.
 
 ## AI disclosure
 
-Prepared by Aleznox with AI assistance (Muse, Anthropic): the AI wrote the
+Prepared by Aleznox with AI assistance (Muse, Meta): the AI wrote the
 code and this text; the census was executed and cross-checked as above. No
 human mathematician has reviewed this work.
