@@ -1,0 +1,41 @@
+Erdos #175 census, f(n) = largest prime exponent in binom(2n,n), 5<=n<=N
+
+Control (reproduces David Balsa, submission 8e3wx5 VERIFIED 2026-12-25,
+repo davidbp87-droid/erdos-175-central-binomial-census commit 45e0f38):
+N=1000000000 cap=6
+f=1 count=0 largest=0
+f=2 count=31 largest=1056
+f=3 count=212 largest=540928
+f=4 count=1995 largest=537927682
+f=5 count=16254 largest=939786752
+f=6 count=139389 largest=973096960
+total=157881 hash=a78e0d0d1f29c06a
+min_ratio f=4 n=537927682 ratio=0.198972954446
+
+Checkpoint:
+N=1000000000000 cap=7
+f=1 count=0 largest=0
+f=2 count=31 largest=1056
+f=3 count=212 largest=540928
+f=4 count=1996 largest=1090519552
+f=5 count=16732 largest=831076204544
+f=6 count=173406 largest=979822968832
+f=7 count=1528167 largest=998848348160
+total=1720544 hash=77e7a03675e86459
+min_ratio f=5 n=831076204544 ratio=0.182175993158
+
+Main run (4 threads, 13 s; single-thread rerun of cap=6 identical hash):
+N=1000000000000000 cap=7
+f=1 count=0 largest=0
+f=2 count=31 largest=1056
+f=3 count=212 largest=540928
+f=4 count=1996 largest=1090519552
+f=5 count=16732 largest=831076204544
+f=6 count=175302 largest=633868654739520
+f=7 count=1701525 largest=985712191094785
+total=1895798 hash=18b2cde030c922d2
+min_ratio f=6 n=633868654739520 ratio=0.176041549713
+
+hash = sum over counted (n,f) of splitmix64(8n+f) mod 2^64 (order-free).
+min_ratio is over all 5<=n<=N: f>=8 gives ratio >= 8/ln(10^15)=0.231624
+> 0.176042, and f<=7 is enumerated completely.
