@@ -38,7 +38,8 @@ the f ≤ 6 census to 10^9: counts 0, 31, 212, 1995, 16254, 139389 and minimum
 ratio 4/ln(537,927,682) ≈ 0.198973. Our control run at 10^9 reproduces those
 counts, total (157,881) and minimum exactly. The odd-square-free part of
 that submission was already a theorem of Granville–Ramaré (1996), via OEIS
-A059097; we do not redo it. Everything here beyond 10^9, and the f = 7 row,
+A059097; we do not redo it. The boundary values with f ≤ 4 already appear
+in OEIS A110499 and A263922. Everything here beyond 10^9, and the f = 7 row,
 is new; the method below is our own implementation.
 
 ## Method
@@ -60,8 +61,10 @@ OMP_NUM_THREADS=4 ./census175 1000000000 6         # Balsa control, <1 s
 python3 verify175.py                               # independent, ~22 s
 ```
 
-`verify175.py` (stdlib only) brute-forces all n ≤ 10^5 without the popcount
-filter, re-enumerates sparsely in Python to 10^8, recomputes f exactly for
+`verify175.py` (stdlib only) brute-forces all n ≤ 10^5 (every n is
+visited, though f is evaluated with cap=6, so popcount(n) = v_2 > 6
+rejects n at once -- exact for the f ≤ 6 counts), re-enumerates
+sparsely in Python to 10^8, recomputes f exactly for
 every row of `f_le_5.txt` and for all largest-n/min-ratio witnesses, and
 runs negative controls. It prints PASS.
 

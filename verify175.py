@@ -2,8 +2,11 @@
 """Independent verifier for the Erdos #175 census package (stdlib only).
 
 Checks, without using census175.c:
-1. Brute force over ALL n in [5, 100000] (no popcount filter): exact f(n)
-   via Kummer carry counts, counts for f<=6 match the C census at 10^5.
+1. Brute force over ALL n in [5, 100000] (every n is visited; there is
+   no sparse enumeration): f(n) via Kummer carry counts, with cap=6 --
+   note f_exact does use popcount(n) = v_2 as a cap filter, returning
+   7 at once when popcount(n) > 6, which is exact for the f<=6 counts
+   below.  Counts match the C census at 10^5.
 2. Sparse enumeration (popcount<=6) in pure Python to 10^8: counts match
    the C census at 10^8.
 3. Witnesses: exact f of each reported largest n (f=2..7 at 10^15) and of
